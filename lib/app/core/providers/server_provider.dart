@@ -6,8 +6,8 @@ import 'request_cache_provider.dart';
 class ServerProvider {
   static final repoConfigProvider = Provider<RepoNetworkConfig>((ref) {
     return RepoNetworkConfig(
-      //url: 'https://api.escuelajs.co/api/v1',
-      url: 'https://fakestoreapi.com/',
+      url: 'https://api.escuelajs.co/api/v1',
+      // url: 'https://fakestoreapi.com/',
       connectionProvider: ref.watch(internetConnectionProvider),
       requestCacheProvider: ref.watch(requestCacheProvider),
     );
