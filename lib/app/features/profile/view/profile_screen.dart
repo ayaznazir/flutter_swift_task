@@ -3,6 +3,7 @@ import  'package:flutter_riverpod/flutter_riverpod.dart';
 import  'package:go_router/go_router.dart';
 import  '../../../core/design_system/app_color_scheme.dart';
 import  '../../../core/utils/size_utils.dart';
+import  '../../../core/utils/app_translation.dart';
 import  '../../../core/providers/theme_provider.dart';
 import  '../../../core/ui_components/custom_drawer.dart';
 import  '../../authentication/viewmodel/auth_view_model.dart';
@@ -35,7 +36,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Profile'),
+        title: Text(AppTranslation.profile),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         elevation: 0,
       ),

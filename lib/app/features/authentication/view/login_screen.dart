@@ -3,6 +3,7 @@ import  'package:go_router/go_router.dart';
 import  'package:flutter_riverpod/flutter_riverpod.dart';
 import  '../../../core/design_system/app_color_scheme.dart';
 import  '../../../core/utils/size_utils.dart';
+import  '../../../core/utils/app_translation.dart';
 import  '../viewmodel/auth_view_model.dart';
 import  '../../../core/ui_components/primary_form_field.dart';
 import  '../../../core/ui_components/buttons/auth_button.dart';
@@ -84,7 +85,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 
                 // Welcome Text
                 Text(
-                  'Welcome Back',
+                  AppTranslation.login,
                   style: Theme.of(context).textTheme.displaySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -94,7 +95,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 const SizedBox(height: AppConstants.smallPadding),
                 
                 Text(
-                  'Sign in to continue',
+                  AppTranslation.signIn,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: AppColors.textSecondaryLight,
                   ),
@@ -106,16 +107,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 // Email Field
                 AuthFormField(
                   controller: _emailController,
-                  label: 'Email',
-                  hint: 'Enter your email',
+                  label: AppTranslation.email,
+                  hint: AppTranslation.email,
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icons.email_outlined,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter your email';
+                      return AppTranslation.emailRequired;
                     }
                     if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-                      return 'Please enter a valid email';
+                      return AppTranslation.invalidEmail;
                     }
                     return null;
                   },
@@ -126,8 +127,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 // Password Field
                 AuthFormField(
                   controller: _passwordController,
-                  label: 'Password',
-                  hint: 'Enter your password',
+                  label: AppTranslation.password,
+                  hint: AppTranslation.password,
                   obscureText: _obscurePassword,
                   prefixIcon: Icons.lock_outlined,
                   suffixIcon: IconButton(
@@ -142,10 +143,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter your password';
+                      return AppTranslation.passwordRequired;
                     }
                     if (value.length < AppConstants.minPasswordLength) {
-                      return 'Password must be at least ${AppConstants.minPasswordLength} characters';
+                      return AppTranslation.passwordTooShort;
                     }
                     return null;
                   },
@@ -160,7 +161,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     onPressed: () {
                       // TODO: Implement forgot password
                     },
-                    child: const Text('Forgot Password?'),
+                    child: Text(AppTranslation.forgotPassword),
                   ),
                 ),
                 
@@ -168,7 +169,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 
                 // Login Button
                 AuthButton(
-                  text: 'Sign In',
+                  text: AppTranslation.signIn,
                   isLoading: authState.isLoading,
                   onPressed: _login,
                 ),
@@ -182,7 +183,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: AppConstants.defaultPadding),
                       child: Text(
-                        'OR',
+                        AppTranslation.or,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: AppColors.textTertiaryLight,
                         ),
@@ -199,7 +200,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   onPressed: () {
                     context.go('/auth/register');
                   },
-                  child: const Text('Create Account'),
+                  child: Text(AppTranslation.registerButton),
                 ),
                 
                 const SizedBox(height: AppConstants.largePadding),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/app_color_scheme.dart';
+import '../../../core/utils/app_translation.dart';
 import '../viewmodel/splash_view_model.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
@@ -187,7 +188,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                       return Opacity(
                         opacity: _fadeAnimation.value,
                         child: Text(
-                          'Web3 Marketplace',
+                          AppTranslation.splashTitle,
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
@@ -208,7 +209,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                       return Opacity(
                         opacity: _fadeAnimation.value * 0.8,
                         child: Text(
-                          'Future of E-commerce',
+                          AppTranslation.splashSubtitle,
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white.withOpacity(0.9),

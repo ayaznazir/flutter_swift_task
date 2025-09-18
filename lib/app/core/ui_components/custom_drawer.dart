@@ -3,6 +3,7 @@ import  'package:go_router/go_router.dart';
 import  'package:flutter_riverpod/flutter_riverpod.dart';
 import  '../design_system/app_color_scheme.dart';
 import  '../utils/size_utils.dart';
+import  '../utils/app_translation.dart';
 import  '../../features/authentication/viewmodel/auth_view_model.dart';
 import  '../providers/theme_provider.dart';
 
@@ -58,7 +59,7 @@ class CustomDrawer extends ConsumerWidget {
         
                     // User Name
                     Text(
-                      authState.data?.name ?? 'Guest User',
+                      authState.data?.name ?? AppTranslation.profile,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 18,
@@ -70,7 +71,7 @@ class CustomDrawer extends ConsumerWidget {
         
                     // User Email
                     Text(
-                      authState.data?.email ?? 'guest@example.com',
+                      authState.data?.email ?? AppTranslation.email,
                       style: const TextStyle(
                         color: Colors.white70,
                         fontSize: 14,
@@ -85,7 +86,7 @@ class CustomDrawer extends ConsumerWidget {
             _buildDrawerItem(
               context: context,
               icon: Icons.home_outlined,
-              title: 'Home',
+              title: AppTranslation.home,
               onTap: () {
                 Navigator.pop(context);
                 context.go('/products');
@@ -95,7 +96,7 @@ class CustomDrawer extends ConsumerWidget {
             _buildDrawerItem(
               context: context,
               icon: Icons.person_outline,
-              title: 'Profile',
+              title: AppTranslation.profile,
               onTap: () {
                 Navigator.pop(context);
                 context.go('/profile');
@@ -105,7 +106,7 @@ class CustomDrawer extends ConsumerWidget {
             _buildDrawerItem(
               context: context,
               icon: Icons.favorite_outline,
-              title: 'Favorites',
+              title: AppTranslation.favorites,
               onTap: () {
                 Navigator.pop(context);
                 context.go('/favorites');
@@ -115,7 +116,7 @@ class CustomDrawer extends ConsumerWidget {
             _buildDrawerItem(
               context: context,
               icon: Icons.shopping_cart_outlined,
-              title: 'Cart',
+              title: AppTranslation.cart,
               onTap: () {
                 Navigator.pop(context);
                 // TODO: Navigate to cart screen
@@ -125,7 +126,7 @@ class CustomDrawer extends ConsumerWidget {
             _buildDrawerItem(
               context: context,
               icon: Icons.history,
-              title: 'Order History',
+              title: AppTranslation.orderHistory,
               onTap: () {
                 Navigator.pop(context);
                 // TODO: Navigate to order history
@@ -137,7 +138,7 @@ class CustomDrawer extends ConsumerWidget {
             _buildDrawerItem(
               context: context,
               icon: themeState.isDarkMode ? Icons.light_mode : Icons.dark_mode,
-              title: themeState.isDarkMode ? 'Light Mode' : 'Dark Mode',
+              title: themeState.isDarkMode ? AppTranslation.lightMode : AppTranslation.darkMode,
               onTap: () {
                 ref.read(themeProvider.notifier).toggleTheme();
               },
@@ -146,7 +147,7 @@ class CustomDrawer extends ConsumerWidget {
             _buildDrawerItem(
               context: context,
               icon: Icons.settings_outlined,
-              title: 'Settings',
+              title: AppTranslation.settings,
               onTap: () {
                 Navigator.pop(context);
                 // TODO: Navigate to settings
@@ -156,7 +157,7 @@ class CustomDrawer extends ConsumerWidget {
             _buildDrawerItem(
               context: context,
               icon: Icons.help_outline,
-              title: 'Help & Support',
+              title: AppTranslation.help,
               onTap: () {
                 Navigator.pop(context);
                 // TODO: Navigate to help
@@ -168,7 +169,7 @@ class CustomDrawer extends ConsumerWidget {
             _buildDrawerItem(
               context: context,
               icon: Icons.logout,
-              title: 'Logout',
+              title: AppTranslation.logout,
               onTap: () async {
                 Navigator.pop(context);
                 await ref.read(AuthViewModel.provider.notifier).logout();

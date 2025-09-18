@@ -3,6 +3,7 @@ import  'package:go_router/go_router.dart';
 import  'package:flutter_riverpod/flutter_riverpod.dart';
 import  '../../../core/design_system/app_color_scheme.dart';
 import  '../../../core/utils/size_utils.dart';
+import  '../../../core/utils/app_translation.dart';
 import  '../../../core/providers/providers.dart';
 import  'onboarding_page.dart';
 
@@ -19,20 +20,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   final List<OnboardingData> _onboardingData = [
     OnboardingData(
-      title: 'Welcome to Web3 Marketplace',
-      description: 'Discover amazing products in the future of e-commerce with blockchain-powered security and lightning-fast transactions.',
+      title: AppTranslation.onboardingTitle1,
+      description: AppTranslation.onboardingDescription1,
       icon: Icons.rocket_launch_outlined,
       color: AppColors.primaryGradient,
     ),
     OnboardingData(
-      title: 'Secure & Decentralized',
-      description: 'Experience the power of Web3 with secure, transparent transactions and complete ownership of your digital assets.',
+      title: AppTranslation.onboardingTitle2,
+      description: AppTranslation.onboardingDescription2,
       icon: Icons.security_outlined,
       color: AppColors.secondaryGradient,
     ),
     OnboardingData(
-      title: 'Start Your Journey',
-      description: 'Browse thousands of products, connect with creators, and be part of the decentralized future of shopping.',
+      title: AppTranslation.onboardingTitle3,
+      description: AppTranslation.onboardingDescription3,
       icon: Icons.explore_outlined,
       color: AppColors.accentGradient,
     ),
@@ -191,8 +192,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     ),
                     child: Text(
                       _currentPage == _onboardingData.length - 1 
-                          ? 'Get Started' 
-                          : 'Next',
+                          ? AppTranslation.getStarted 
+                          : AppTranslation.next,
                       style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,

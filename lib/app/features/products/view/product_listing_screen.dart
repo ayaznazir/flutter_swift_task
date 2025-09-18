@@ -11,6 +11,7 @@ import  '../../../core/design_system/app_color_scheme.dart';
 import  '../../../core/ui_components/custom_drawer.dart';
 import  '../../../core/ui_components/primary_card.dart';
 import  '../../../core/utils/size_utils.dart';
+import  '../../../core/utils/app_translation.dart';
 import  '../viewmodel/product_providers.dart';
 
 
@@ -50,7 +51,7 @@ class _ProductListingScreenState extends ConsumerState<ProductListingScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Products'),
+        title: Text(AppTranslation.products),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         elevation: 0,
         actions: [
@@ -252,7 +253,7 @@ class _ProductListingScreenState extends ConsumerState<ProductListingScreen> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                isFavorite ? 'Removed from favorites' : 'Added to favorites',
+                                isFavorite ? AppTranslation.removedFromFavorites : AppTranslation.addedToFavorites,
                               ),
                               duration: const Duration(seconds: 2),
                               backgroundColor: isFavorite ? AppColors.favoriteActive : AppColors.secondary,
@@ -320,14 +321,14 @@ class _ProductListingScreenState extends ConsumerState<ProductListingScreen> {
           ),
           const SizedBox(height: AppConstants.defaultPadding),
           Text(
-            'No products found',
+            AppTranslation.noProductsFound,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
               color: AppColors.textSecondaryLight,
             ),
           ),
           const SizedBox(height: AppConstants.smallPadding),
           Text(
-            'Try refreshing or check back later',
+            AppTranslation.tryRefreshing,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppColors.textTertiaryLight,
             ),
@@ -349,7 +350,7 @@ class _ProductListingScreenState extends ConsumerState<ProductListingScreen> {
           ),
           const SizedBox(height: AppConstants.defaultPadding),
           Text(
-            'Something went wrong',
+            AppTranslation.somethingWentWrong,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
               color: AppColors.error,
             ),
@@ -367,7 +368,7 @@ class _ProductListingScreenState extends ConsumerState<ProductListingScreen> {
             onPressed: () {
               ref.read(productsProvider.notifier).loadProducts(refresh: true);
             },
-            child: const Text('Retry'),
+            child: Text(AppTranslation.retry),
           ),
         ],
       ),

@@ -3,6 +3,7 @@ import  'package:go_router/go_router.dart';
 import  'package:flutter_riverpod/flutter_riverpod.dart';
 import  '../../../core/design_system/app_color_scheme.dart';
 import  '../../../core/utils/size_utils.dart';
+import  '../../../core/utils/app_translation.dart';
 import  '../viewmodel/auth_view_model.dart';
 import  '../../../core/ui_components/primary_form_field.dart';
 import  '../../../core/ui_components/buttons/auth_button.dart';
@@ -63,7 +64,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Create Account'),
+        title: Text(AppTranslation.registerButton),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.go('/auth/login'),
@@ -97,7 +98,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 
                 // Welcome Text
                 Text(
-                  'Create Account',
+                  AppTranslation.registerButton,
                   style: Theme.of(context).textTheme.displaySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -107,7 +108,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 const SizedBox(height: AppConstants.smallPadding),
                 
                 Text(
-                  'Join our community today',
+                  AppTranslation.register,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: AppColors.textSecondaryLight,
                   ),
@@ -119,16 +120,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 // Name Field
                 AuthFormField(
                   controller: _nameController,
-                  label: 'Full Name',
-                  hint: 'Enter your full name',
+                  label: AppTranslation.fullName,
+                  hint: AppTranslation.fullName,
                   keyboardType: TextInputType.name,
                   prefixIcon: Icons.person_outlined,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter your name';
+                      return AppTranslation.nameRequired;
                     }
                     if (value.length > AppConstants.maxNameLength) {
-                      return 'Name must be less than ${AppConstants.maxNameLength} characters';
+                      return AppTranslation.tooLong;
                     }
                     return null;
                   },
@@ -139,16 +140,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 // Email Field
                 AuthFormField(
                   controller: _emailController,
-                  label: 'Email',
-                  hint: 'Enter your email',
+                  label: AppTranslation.email,
+                  hint: AppTranslation.email,
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icons.email_outlined,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter your email';
+                      return AppTranslation.emailRequired;
                     }
                     if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-                      return 'Please enter a valid email';
+                      return AppTranslation.invalidEmail;
                     }
                     return null;
                   },
@@ -159,8 +160,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 // Password Field
                 AuthFormField(
                   controller: _passwordController,
-                  label: 'Password',
-                  hint: 'Enter your password',
+                  label: AppTranslation.password,
+                  hint: AppTranslation.password,
                   obscureText: _obscurePassword,
                   prefixIcon: Icons.lock_outlined,
                   suffixIcon: IconButton(
@@ -175,10 +176,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter your password';
+                      return AppTranslation.passwordRequired;
                     }
                     if (value.length < AppConstants.minPasswordLength) {
-                      return 'Password must be at least ${AppConstants.minPasswordLength} characters';
+                      return AppTranslation.passwordTooShort;
                     }
                     return null;
                   },
@@ -189,8 +190,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 // Confirm Password Field
                 AuthFormField(
                   controller: _confirmPasswordController,
-                  label: 'Confirm Password',
-                  hint: 'Confirm your password',
+                  label: AppTranslation.confirmPassword,
+                  hint: AppTranslation.confirmPassword,
                   obscureText: _obscureConfirmPassword,
                   prefixIcon: Icons.lock_outlined,
                   suffixIcon: IconButton(
@@ -205,10 +206,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please confirm your password';
+                      return AppTranslation.passwordRequired;
                     }
                     if (value != _passwordController.text) {
-                      return 'Passwords do not match';
+                      return AppTranslation.passwordMismatch;
                     }
                     return null;
                   },
@@ -218,7 +219,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 
                 // Register Button
                 AuthButton(
-                  text: 'Create Account',
+                  text: AppTranslation.registerButton,
                   isLoading: authState.isLoading,
                   onPressed: _register,
                 ),
@@ -232,7 +233,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: AppConstants.defaultPadding),
                       child: Text(
-                        'OR',
+                        AppTranslation.or,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: AppColors.textTertiaryLight,
                         ),
@@ -249,7 +250,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   onPressed: () {
                     context.go('/auth/login');
                   },
-                  child: const Text('Already have an account? Sign In'),
+                  child: Text(AppTranslation.alreadyHaveAccount),
                 ),
                 
                 const SizedBox(height: AppConstants.largePadding),
